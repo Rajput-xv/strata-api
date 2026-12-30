@@ -14,6 +14,21 @@ The whole design rests on one rule: **dependencies only point inward** - `module
 
 And the unglamorous things you'd otherwise wire up at 2 a.m. are already in place: JWT auth with refresh-token rotation, Zod validation at the edge, Redis rate limiting with an in-memory fallback, cache-aside reads, background jobs, idempotency keys, request-traced structured logs, cursor pagination, and graceful shutdown.
 
+## Why strata-api?
+
+| | Plain Express | NestJS | **strata-api** |
+| --- | --- | --- | --- |
+| Learning curve | Low | Steep (decorators, DI, modules) | Low - plain Express + TypeScript |
+| Architecture out of the box | None | Opinionated framework modules | Strict layers: `modules → infra → core` |
+| JWT auth + refresh-token rotation | DIY | Via add-ons | Built in |
+| Validation | DIY | class-validator | Zod at the edge |
+| Rate limiting, caching, queues | DIY | Via add-ons | Redis limiter, cache-aside, BullMQ - built in |
+| Idempotency keys | DIY | DIY | Built in |
+| Tests | DIY | Jest scaffolding | Vitest suite, ~97% line coverage |
+| Docker + API docs | DIY | Swagger via add-on | Dockerfile, docker-compose, OpenAPI 3.1 at `/docs` |
+
+You get the production plumbing of a framework while keeping the simplicity of plain Express - no magic, no lock-in.
+
 ## Features
 
 - **Layered, dependency-directed architecture** - `modules → infra → core`, never the reverse. The kernel imports nothing from infra/modules.
